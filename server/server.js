@@ -7,15 +7,22 @@ const simulationRoutes = require('./routes/simulationRoutes');
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 10000;
 
-app.use(cors());
+app.use(cors({
+  origin: "*",
+}));
 app.use(express.json());
 
 app.use('/api/simulations', simulationRoutes);
 
 // Database connection
-const mongoURI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/ai_system_simulator';
+const mongoURI = process.env.MONGO_URI;
+
+if (!mongoURI) {
+  console.error("MONGO_URI not found");
+  process.exit(1);
+}
 
 mongoose.connect(mongoURI)
   .then(() => console.log('MongoDB connected successfully'))
