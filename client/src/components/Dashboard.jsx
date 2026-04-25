@@ -8,6 +8,8 @@ import SimulationChart from './SimulationChart';
 import InfrastructureMap from './InfrastructureMap';
 import { runSimulation, getHistory } from '../api';
 
+console.log("NEW BUILD RUNNING");
+
 const Dashboard = () => {
   const [currentResult, setCurrentResult] = useState(null);
   const [isSimulating, setIsSimulating] = useState(false);
@@ -53,14 +55,14 @@ const Dashboard = () => {
             </h1>
           </div>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
-             <button className="btn-tactile">
-               <Search size={16} />
-               <span>FILTER_HISTORY</span>
-             </button>
-             <button className="btn-tactile btn-accent">
-               <Database size={16} />
-               <span>EXPORT_JSON</span>
-             </button>
+            <button className="btn-tactile">
+              <Search size={16} />
+              <span>FILTER_HISTORY</span>
+            </button>
+            <button className="btn-tactile btn-accent">
+              <Database size={16} />
+              <span>EXPORT_JSON</span>
+            </button>
           </div>
         </div>
 
@@ -98,56 +100,56 @@ const Dashboard = () => {
             {currentResult ? (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                 <div className="card-layered" style={{ padding: '1.5rem 2.5rem' }}>
-                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                     <div>
-                       <div className="text-spacing-wide" style={{ color: 'var(--text-tertiary)', marginBottom: '0.25rem' }}>REPORT_ID</div>
-                       <div className="editorial" style={{ fontSize: '1.25rem', fontWeight: 700 }}>{currentResult._id.slice(-12).toUpperCase()}</div>
-                     </div>
-                     <div style={{ textAlign: 'right' }}>
-                        <div className="text-spacing-wide" style={{ color: 'var(--text-tertiary)', marginBottom: '0.25rem' }}>STATUS</div>
-                        <div style={{ color: 'var(--accent)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                          <Activity size={14} /> ANALYZED
-                        </div>
-                     </div>
-                   </div>
-                   
-                   <MetricsCards results={currentResult.results} />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                    <div>
+                      <div className="text-spacing-wide" style={{ color: 'var(--text-tertiary)', marginBottom: '0.25rem' }}>REPORT_ID</div>
+                      <div className="editorial" style={{ fontSize: '1.25rem', fontWeight: 700 }}>{currentResult._id.slice(-12).toUpperCase()}</div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <div className="text-spacing-wide" style={{ color: 'var(--text-tertiary)', marginBottom: '0.25rem' }}>STATUS</div>
+                      <div style={{ color: 'var(--accent)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <Activity size={14} /> ANALYZED
+                      </div>
+                    </div>
+                  </div>
+
+                  <MetricsCards results={currentResult.results} />
                 </div>
 
                 <div className="card-layered" style={{ padding: '0' }}>
-                   <InfrastructureMap parameters={currentResult.parameters} results={currentResult.results} />
+                  <InfrastructureMap parameters={currentResult.parameters} results={currentResult.results} />
                 </div>
 
                 <div className="grid-broken">
-                   <div className="grid-item-span-12">
-                     <div className="card-layered">
-                        <div className="text-spacing-wide" style={{ marginBottom: '2rem', opacity: 0.6 }}>LATENCY_PROJECTION_MATRIX</div>
-                        <div style={{ height: '350px' }}>
-                          <SimulationChart parameters={currentResult.parameters} results={currentResult.results} />
-                        </div>
-                     </div>
-                   </div>
-                   
-                   <div className="grid-item-span-12">
-                      <ExplanationPanel aiExplanation={currentResult.aiExplanation} />
-                   </div>
+                  <div className="grid-item-span-12">
+                    <div className="card-layered">
+                      <div className="text-spacing-wide" style={{ marginBottom: '2rem', opacity: 0.6 }}>LATENCY_PROJECTION_MATRIX</div>
+                      <div style={{ height: '350px' }}>
+                        <SimulationChart parameters={currentResult.parameters} results={currentResult.results} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid-item-span-12">
+                    <ExplanationPanel aiExplanation={currentResult.aiExplanation} />
+                  </div>
                 </div>
               </div>
             ) : (
-              <div className="card-layered" style={{ 
-                height: '100%', 
-                minHeight: '700px', 
-                display: 'flex', 
-                flexDirection: 'column', 
-                alignItems: 'center', 
+              <div className="card-layered" style={{
+                height: '100%',
+                minHeight: '700px',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
                 justifyContent: 'center',
                 borderStyle: 'dashed',
                 background: 'transparent'
               }}>
-                <div style={{ 
-                  width: '120px', 
-                  height: '120px', 
-                  border: '1px solid var(--border-medium)', 
+                <div style={{
+                  width: '120px',
+                  height: '120px',
+                  border: '1px solid var(--border-medium)',
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
