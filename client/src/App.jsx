@@ -5,7 +5,7 @@ import Dashboard from './components/Dashboard';
 
 function App() {
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
-  const [view, setView] = useState('home'); // 'home' or 'simulator'
+  const [view, setView] = useState('home');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -19,13 +19,13 @@ function App() {
   return (
     <div className="App">
       <Navbar theme={theme} toggleTheme={toggleTheme} setView={setView} activeView={view} />
-      
+
       {view === 'home' ? (
         <Hero onGetStarted={() => setView('simulator')} />
       ) : (
         <Dashboard />
       )}
-      
+
       <footer style={{ padding: '8rem 0 4rem', textAlign: 'center', background: 'var(--bg-base)' }}>
         <div className="container">
           <div style={{ width: '40px', height: '1px', background: 'var(--accent)', margin: '0 auto 2rem' }}></div>
